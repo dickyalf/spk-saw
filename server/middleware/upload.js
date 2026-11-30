@@ -31,3 +31,5 @@ module.exports = multer({
   fileFilter,
   limits: { fileSize: maxMb * 1024 * 1024 },
 });
+// Diekspos terpisah supaya fileFilter bisa di-unit-test tanpa multipart request sungguhan.
+module.exports.fileFilter = fileFilter;

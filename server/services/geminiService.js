@@ -118,4 +118,4 @@ async function parseCVdariFile(filePath) {
   }
 }
 
-module.exports = { parseCVdariFile, ekstrakTeksDariFile };
+module.exports = { parseCVdariFile, ekstrakTeksDariFile, parseFallbackRegex };

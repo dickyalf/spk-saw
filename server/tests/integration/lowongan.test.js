@@ -1,6 +1,6 @@
 const request = require('supertest');
-const { buildApp, ensureMongoConnected } = require('./setup/testApp');
-const { registerPerusahaan, registerPelamar, auth } = require('./setup/helpers');
+const { buildApp, ensureMongoConnected } = require('../setup/testApp');
+const { registerPerusahaan, registerPelamar, auth } = require('../setup/helpers');
 
 let app;
 beforeAll(async () => {
@@ -146,7 +146,7 @@ describe('Lowongan — Update / Publish / Close / Delete', () => {
     expect(after.status).toBe(404);
 
     // Kriteria juga harus hilang
-    const Kriteria = require('../models/Kriteria');
+    const Kriteria = require('../../models/Kriteria');
     const count = await Kriteria.countDocuments({ lowongan: id });
     expect(count).toBe(0);
   });
