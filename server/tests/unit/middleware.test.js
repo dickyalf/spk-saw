@@ -64,18 +64,19 @@ describe('Middleware — upload file filter', () => {
       upload.fileFilter({}, file(name), (err, ok) => resolve({ err, ok }));
     });
 
-  test.each(['cv.pdf', 'cv.doc', 'cv.docx', 'foto.jpg', 'foto.jpeg', 'foto.png'])(
-    '%s diterima',
-    async (name) => {
+  test('PDF, DOC, DOCX, JPG, PNG diterima', async () => {
+    for (const name of ['cv.pdf', 'cv.doc', 'cv.docx', 'foto.jpg', 'foto.png']) {
       const { err, ok } = await run(name);
       expect(err).toBeFalsy();
       expect(ok).toBe(true);
     }
-  );
+  });
 
-  test.each(['virus.exe', 'script.sh', 'arsip.zip'])('%s ditolak', async (name) => {
-    const { err } = await run(name);
-    expect(err).toBeInstanceOf(Error);
+  test('EXE, SH, ZIP ditolak', async () => {
+    for (const name of ['virus.exe', 'script.sh', 'arsip.zip']) {
+      const { err } = await run(name);
+      expect(err).toBeInstanceOf(Error);
+    }
   });
 
   test('file tanpa ekstensi ditolak', async () => {

@@ -1,7 +1,7 @@
 const request = require('supertest');
-const { buildApp, ensureMongoConnected } = require('../setup/testApp');
-const { registerPelamar, registerPerusahaan, auth } = require('../setup/helpers');
-const CV = require('../../models/CV');
+const { buildApp, ensureMongoConnected } = require('./setup/testApp');
+const { registerPelamar, registerPerusahaan, auth } = require('./setup/helpers');
+const CV = require('../models/CV');
 
 let app;
 beforeAll(async () => {

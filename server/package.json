@@ -12,7 +12,7 @@
     "test:coverage": "jest --runInBand --coverage",
     "test:saw": "jest tests/saw.test.js",
     "test:unit": "jest --config jest.config.unit.js",
-    "test:integration": "jest --runInBand --detectOpenHandles --testPathIgnorePatterns=/node_modules/ --testPathIgnorePatterns=/tests/setup/ --testPathIgnorePatterns=/tests/unit/ --testPathIgnorePatterns=tests/saw.test.js"
+    "test:integration": "jest --runInBand --testPathIgnorePatterns=/node_modules/ --testPathIgnorePatterns=/tests/setup/ --testPathIgnorePatterns=/tests/unit/ --testPathIgnorePatterns=tests/saw.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",

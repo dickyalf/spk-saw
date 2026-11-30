@@ -39,7 +39,7 @@ describe('geminiService — parseFallbackRegex (pure)', () => {
 });
 
 describe('utils/jwt — sign()', () => {
-  test('menghasilkan JWT valid dengan payload yang sama', () => {
+  test('sign() menghasilkan JWT valid dengan payload yang sama', () => {
     const token = sign({ id: 'user123', role: 'pelamar' });
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     expect(decoded.id).toBe('user123');

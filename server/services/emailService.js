@@ -4,7 +4,9 @@ let transporter = null;
 function getTransporter() {
   if (transporter) return transporter;
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER) {
-    console.warn('⚠️  SMTP belum dikonfigurasi, email dilewati');
+    if (process.env.NODE_ENV !== 'test') {
+      console.warn('⚠️  SMTP belum dikonfigurasi, email dilewati');
+    }
     return null;
   }
   transporter = nodemailer.createTransport({

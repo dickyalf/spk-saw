@@ -3,13 +3,13 @@
  * 3 pelamar mengikuti seleksi penuh, lalu kita panggil GET /ranking/:lowonganId.
  */
 const request = require('supertest');
-const { buildApp, ensureMongoConnected } = require('../setup/testApp');
+const { buildApp, ensureMongoConnected } = require('./setup/testApp');
 const {
   registerPerusahaan,
   registerPelamar,
   auth,
   buatLowonganLengkap,
-} = require('../setup/helpers');
+} = require('./setup/helpers');
 
 let app;
 beforeAll(async () => {

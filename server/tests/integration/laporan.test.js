@@ -38,7 +38,16 @@ describe('Laporan PDF — GET /laporan/lowongan/:id/pdf', () => {
     expect(res.body.length).toBeGreaterThan(0);
   });
 
-  test('❌ unduh laporan lowongan milik perusahaan lain → 404', async () => {
+  test('❌ tanpa kriteria lowongan lain → 404', async () => {
+    const { tP } = await setupLowonganDenganPelamar();
+    const fakeId = '507f1f77bcf86cd799439011';
+    const res = await request(app)
+      .get(`/api/laporan/lowongan/${fakeId}/pdf`)
+      .set(auth(tP));
+    expect(res.status).toBe(404);
+  });
+
+  test('❌ unduh laporan perusahaan lain → 404', async () => {
     const { lowongan } = await setupLowonganDenganPelamar();
     const { token: tLain } = await registerPerusahaan(app);
     const res = await request(app)
